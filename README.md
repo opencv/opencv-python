@@ -230,13 +230,11 @@ Opencv-python package (scripts in this repository) is available under MIT licens
 
 OpenCV itself is available under [Apache 2](https://github.com/opencv/opencv/blob/master/LICENSE) license.
 
-Third party package licenses are at [LICENSE-3RD-PARTY.txt](https://github.com/opencv/opencv-python/blob/master/LICENSE-3RD-PARTY.txt).
+The shared third-party notices are in [LICENSE-3RD-PARTY.txt](https://github.com/opencv/opencv-python/blob/5.x/LICENSE-3RD-PARTY.txt). The file covers multiple platforms and build options. Wheels also include the notices installed by their OpenCV build under `cv2/licenses/`, such as the bundled IPP and image-library notices where applicable. Run `python -c "import cv2; print(cv2.getBuildInformation())"` to see the enabled features and dependency versions reported by your installed build.
 
-All wheels ship with [FFmpeg](http://ffmpeg.org) licensed under the [LGPLv2.1](http://www.gnu.org/licenses/old-licenses/lgpl-2.1.html).
+The current Windows x86 and x64 wheels, including headless variants, ship [FFmpeg](https://ffmpeg.org) in a separate `opencv_videoio_ffmpeg*.dll`. OpenCV loads that DLL at runtime; the bundled FFmpeg libraries are not statically linked into `cv2.pyd` in these builds. If the DLL is omitted, the bundled FFmpeg backend is unavailable. Current Windows ARM64 wheels ship without FFmpeg. The bundled FFmpeg notice is in the shared third-party file.
 
 Non-headless Linux wheels ship with [Qt 5](http://doc.qt.io/qt-5/lgpl.html) licensed under the [LGPLv3](http://www.gnu.org/licenses/lgpl-3.0.html).
-
-The packages include also other binaries. Full list of licenses can be found from [LICENSE-3RD-PARTY.txt](https://github.com/opencv/opencv-python/blob/master/LICENSE-3RD-PARTY.txt).
 
 ### Versioning
 
