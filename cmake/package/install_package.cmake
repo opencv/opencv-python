@@ -67,4 +67,10 @@ endif()
 opencv_python_install(qt/plugins/platforms OPTIONAL GLOB "${_prefix}/lib/qt/plugins/platforms/libqxcb.so")
 opencv_python_install(qt/fonts OPTIONAL GLOB "${_prefix}/lib/qt/fonts/dejavu/*.ttf")
 
+# OpenCV installs notices for the third-party components selected by this
+# build. Keep them with cv2 so they survive the wheel manifest filter.
+if(OPENCV_PYTHON_LICENSES_PATH)
+  opencv_python_install(licenses OPTIONAL GLOB "${_prefix}/${OPENCV_PYTHON_LICENSES_PATH}/*")
+endif()
+
 file(INSTALL "${OPENCV_PYTHON_ROOT}/LICENSE.txt" "${OPENCV_PYTHON_ROOT}/LICENSE-3RD-PARTY.txt" DESTINATION "${_cv2}")
